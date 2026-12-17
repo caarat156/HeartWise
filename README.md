@@ -28,7 +28,7 @@ Dockerfile                         Python image for the API and MLflow server
 docker-compose.yml                 Local API and MLflow services with persistent storage
 .dockerignore                      Excludes notebooks, datasets, and local artifacts
 requirements.txt                   Core Python dependencies
-requirements-dev.txt               Adds notebook, plotting, and testing dependencies
+requirements-dev.txt              Notebook, testing, LightGBM, and MLflow dependencies
 ```
 
 ## Dataset and proposed input
@@ -57,13 +57,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate`. If `python` is not found on macOS or Linux, use `python3 -m venv .venv` for the first command.
-
-On macOS, LightGBM also needs the OpenMP runtime, otherwise the modeling notebook fails with `Library not loaded: @rpath/libomp.dylib`:
-
-```bash
-brew install libomp
-```
+On Windows, activate the environment with `.venv\Scripts\activate`.
 
 Run the cleaning validation tests from the project root:
 
@@ -168,8 +162,6 @@ The API loads `models:/HeartWiseRiskModel/1` at startup by default. It uses `MLF
 export MLFLOW_ALLOW_MODEL_CODE_EXECUTION=true
 uvicorn src.heartwise.api:app --host 127.0.0.1 --port 8000
 ```
-
-Run `notebooks/03_modeling.ipynb` first so the model is registered; without it the API still starts, but `/health` reports `model_unavailable` and `/predict` returns 503. Set `HEARTWISE_MODEL_URI` to load a different model version.
 
 Open `http://127.0.0.1:8000/` for the browser form or `http://127.0.0.1:8000/docs` to try the API directly. The service validates all nine features (cholesterol may be omitted or `null`), returns the estimated probability for `HeartDisease=1`, and includes an educational-use disclaimer. It is not a medical assessment.
 
