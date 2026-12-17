@@ -1,0 +1,67 @@
+services:
+  mlflow:
+    build:
+      context: .
+    image: heartwise:local
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --serve-artifacts
+      - --allowed-hosts
+      - mlflow:5000,localhost:5001,127.0.0.1:5001,localhost:5000,127.0.0.1:5000
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2).read()
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  heartwise:
+    build:
+      context: .
+    image: heartwise:local
+    command:
+      - uvicorn
+      - src.heartwise.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      HEARTWISE_MODEL_URI: models:/HeartWiseRiskModel/1
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_ALLOW_MODEL_CODE_EXECUTION: ${MLFLOW_ALLOW_MODEL_CODE_EXECUTION:-false}
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mlflow_data:

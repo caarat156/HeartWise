@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Simulator edukasi HeartWise untuk mengeksplorasi faktor yang berkaitan dengan penyakit jantung."
+    >
+    <title>HeartWise | Simulator edukasi</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="HeartWise beranda">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>HeartWise</span>
+        </a>
+        <span class="header-note">Proyek edukasi machine learning</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">SIMULATOR EDUKASI</p>
+        <h1 id="page-title">Jelajahi faktor kesehatan</h1>
+        <p class="intro-copy">
+          Masukkan sembilan fitur untuk melihat keluaran model yang dilatih
+          menggunakan dataset Heart Failure Prediction.
+        </p>
+        <p class="notice" role="note">
+          Bukan alat diagnosis. Jangan gunakan hasil untuk mengambil keputusan
+          medis.
+        </p>
+      </section>
+
+      <div class="page-tabs" role="tablist" aria-label="Konten HeartWise">
+        <button
+          id="simulation-tab"
+          class="page-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="simulation-panel"
+        >
+          Simulasi
+        </button>
+        <button
+          id="glossary-tab"
+          class="page-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="glossary-panel"
+          tabindex="-1"
+        >
+          Glosarium
+        </button>
+      </div>
+
+      <div
+        id="simulation-panel"
+        class="workspace tab-panel"
+        role="tabpanel"
+        aria-labelledby="simulation-tab"
+        tabindex="0"
+      >
+        <section class="form-card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">SIMULASI</p>
+              <h2 id="form-title">Data yang akan dicoba</h2>
+            </div>
+
+            <span class="required-note">* Wajib diisi</span>
+          </div>
+
+          <form id="prediction-form">
+            <fieldset>
+              <legend>Informasi Dasar</legend>
+              <div class="field-grid">
+                <label class="field" for="Age">
+                  <span>Usia <span class="unit">(tahun)</span> *</span>
+                  <input id="Age" name="Age" type="number" min="1" step="1" required>
+                </label>
+
+                <label class="field" for="Sex">
+                  <span>Jenis kelamin pada dataset *</span>
+                  <select id="Sex" name="Sex" required>
+                    <option value="" selected disabled>Pilih salah satu</option>
+                    <option value="F">Perempuan (F)</option>
+                    <option value="M">Laki-laki (M)</option>
+                  </select>
+                </label>
+
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="ChestPainType">Jenis nyeri dada *</label>
+                    <details class="term-help">
+                      <summary aria-label="Penjelasan jenis nyeri dada" title="Penjelasan jenis nyeri dada">i</summary>
+                      <div class="term-popover" role="note">
+                        <p>
+                          Kode pada dataset: ASY (tanpa gejala), ATA (angina
+                          atipikal), NAP (nyeri non-angina), dan TA (angina
+                          tipikal). Angina berarti rasa tidak nyaman atau nyeri
+                          di dada. Kategori ini bukan diagnosis.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
+                  <select id="ChestPainType" name="ChestPainType" required>
+                    <option value="" selected disabled>Pilih jenis</option>
+                    <option value="ASY">Tanpa gejala (ASY)</option>
+                    <option value="ATA">Angina atipikal (ATA)</option>
+                    <option value="NAP">Nyeri non-angina (NAP)</option>
+                    <option value="TA">Angina tipikal (TA)</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Pengukuran</legend>
+              <div class="field-grid">
+                <label class="field" for="RestingBP">
+                  <span>Tekanan darah saat istirahat <span class="unit">(mmHg)</span> *</span>
+                  <input id="RestingBP" name="RestingBP" type="number" min="1" step="1" required>
+                </label>
+
+                <label class="field" for="Cholesterol">
+                  <span>Kolesterol serum <span class="unit">(mg/dL)</span></span>
+                  <input id="Cholesterol" name="Cholesterol" type="number" min="0" step="1">
+                  <small>Kosongkan jika tidak diketahui. Nilai 0 juga dianggap tidak tersedia.</small>
+                </label>
+
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="FastingBS">Gula darah puasa lebih dari 120 mg/dL? *</label>
+                    <details class="term-help">
+                      <summary aria-label="Penjelasan gula darah puasa" title="Penjelasan gula darah puasa">i</summary>
+                      <div class="term-popover" role="note">
+                        <p>
+                          Pada dataset, nilai 1 berarti gula darah puasa lebih
+                          dari 120 mg/dL; nilai 0 berarti tidak lebih dari
+                          120 mg/dL. Ini adalah kategori data, bukan penilaian
+                          medis.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
+                  <select id="FastingBS" name="FastingBS" required>
+                    <option value="" selected disabled>Pilih salah satu</option>
+                    <option value="1">Ya</option>
+                    <option value="0">Tidak</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="RestingECG">Hasil ECG saat istirahat *</label>
+                    <details class="term-help">
+                      <summary aria-label="Penjelasan ECG" title="Penjelasan ECG">i</summary>
+                      <div class="term-popover" role="note">
+                        <p>
+                          ECG (atau EKG) merekam aktivitas listrik jantung.
+                          Normal, ST, dan LVH adalah kategori dari dataset;
+                          kode ini tidak menafsirkan hasil pemeriksaan ECG
+                          seseorang.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
+                  <select id="RestingECG" name="RestingECG" required>
+                    <option value="" selected disabled>Pilih hasil</option>
+                    <option value="Normal">Normal</option>
+                    <option value="ST">Kelainan gelombang ST (ST)</option>
+                    <option value="LVH">Kemungkinan LVH (LVH)</option>
+                  </select>
+                </div>
+
+                <label class="field" for="MaxHR">
+                  <span>Detak jantung maksimal <span class="unit">(bpm)</span> *</span>
+                  <input id="MaxHR" name="MaxHR" type="number" min="1" step="1" required>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Aktivitas</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="ExerciseAngina">Angina saat berolahraga? *</label>
+                    <details class="term-help">
+                      <summary aria-label="Penjelasan angina saat berolahraga" title="Penjelasan angina saat berolahraga">i</summary>
+                      <div class="term-popover" role="note">
+                        <p>
+                          Angina adalah rasa tidak nyaman atau nyeri di dada.
+                          Pilihan ini hanya mencatat kategori Y/N pada dataset
+                          tentang angina yang muncul saat berolahraga; ini bukan
+                          diagnosis.
+                        </p>
+                      </div>
+                    </details>
+                  </div>
+                  <select id="ExerciseAngina" name="ExerciseAngina" required>
+                    <option value="" selected disabled>Pilih salah satu</option>
+                    <option value="Y">Ya</option>
+                    <option value="N">Tidak</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <button id="submit-button" class="submit-button" type="submit">
+              Lihat hasil simulasi
+            </button>
+          </form>
+        </section>
+
+        <aside class="result-card" aria-labelledby="result-title">
+          <p class="eyebrow">HASIL MODEL</p>
+          <h2 id="result-title">Hasil simulasi</h2>
+          <section
+            id="result"
+            class="result result-empty"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div class="result-empty-state">
+              <div class="score-ring score-ring-empty" aria-hidden="true">
+                <span class="score-ring-value">—</span>
+              </div>
+              <p>Hasil akan muncul di sini setelah kamu mengirim data.</p>
+            </div>
+          </section>
+          <p class="result-note">
+            Visualisasi ini menunjukkan keluaran model terhadap label dataset,
+            bukan ukuran risiko klinis.
+          </p>
+        </aside>
+      </div>
+
+      <section
+        id="glossary-panel"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="glossary-tab"
+        tabindex="0"
+        hidden
+      >
+        <div class="glossary-card">
+          <p class="eyebrow">PANDUAN SINGKAT</p>
+          <h2>Istilah, dengan bahasa sederhana</h2>
+          <p class="glossary-intro">
+            Arti singkatan dan kode yang muncul di form dan hasil. Kode-kode ini
+            menjelaskan data, bukan mendiagnosis seseorang.
+          </p>
+
+          <dl class="glossary-list">
+            <div class="glossary-item">
+              <dt>Machine learning</dt>
+              <dd>
+                Cara komputer belajar mengenali pola dari contoh data, lalu
+                memakai pola itu untuk membuat perkiraan pada data baru.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>ML</dt>
+              <dd>
+                Singkatan dari “machine learning”, yaitu pembelajaran mesin.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>Angina</dt>
+              <dd>
+                Istilah untuk rasa nyeri, tidak nyaman, atau seperti tertekan
+                di dada. Ini adalah istilah pada kategori data, bukan diagnosis.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>ECG / EKG</dt>
+              <dd>
+                ECG adalah “electrocardiogram”; EKG adalah bentuk singkatan
+                lain. Keduanya merujuk pada rekaman aktivitas listrik jantung.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>ST</dt>
+              <dd>
+                Bagian pada rekaman ECG. Di form ini, ST adalah nama kategori
+                data ECG saat istirahat, bukan tafsiran hasil pemeriksaanmu.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>LVH</dt>
+              <dd>
+                Singkatan dari “Left Ventricular Hypertrophy”, yaitu penebalan
+                otot bilik kiri jantung. Di sini, LVH hanya nama kategori data.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>ASY, ATA, NAP, TA</dt>
+              <dd>
+                ASY (“asymptomatic”) berarti tanpa gejala nyeri dada; ATA
+                (“atypical angina”), angina atipikal; NAP (“non-anginal pain”),
+                nyeri non-angina; TA (“typical angina”), angina tipikal. ASY
+                tidak berarti bebas dari semua gejala.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>FastingBS</dt>
+              <dd>
+                “Fasting blood sugar” berarti gula darah saat puasa. Pada
+                dataset, 1 berarti di atas 120 mg/dL dan 0 berarti tidak di
+                atas 120 mg/dL.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>MaxHR</dt>
+              <dd>
+                “Maximum heart rate” berarti detak jantung maksimal yang
+                dicatat di dataset.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>RestingBP</dt>
+              <dd>
+                “Resting blood pressure” berarti tekanan darah saat istirahat.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>bpm</dt>
+              <dd>
+                Singkatan dari “beats per minute” atau jumlah detak jantung
+                dalam satu menit.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>mmHg</dt>
+              <dd>
+                “Millimeters of mercury” atau milimeter raksa, satuan untuk
+                menyatakan tekanan darah.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>mg/dL</dt>
+              <dd>
+                “Milligrams per deciliter” adalah satuan untuk menyatakan
+                kadar kolesterol dan gula darah.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>HeartDisease = 1</dt>
+              <dd>
+                Artinya contoh data diberi label “memiliki penyakit jantung”
+                di dataset. Ini bukan kesimpulan tentang orang yang mengisi form.
+              </dd>
+            </div>
+            <div class="glossary-item">
+              <dt>Probabilitas model</dt>
+              <dd>
+                Angka yang dikeluarkan model untuk label HeartDisease = 1.
+                Contohnya, 80% bukan berarti peluang medis seseorang terkena
+                penyakit jantung adalah 80%.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>
+          HeartWise hanya untuk edukasi. Model berasal dari dataset terbatas dan
+          bukan pengganti konsultasi tenaga kesehatan.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
