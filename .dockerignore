@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.ipynb_checkpoints
+data
+mlartifacts
+mlflow.db*
+mlruns
+notebooks
+tests
