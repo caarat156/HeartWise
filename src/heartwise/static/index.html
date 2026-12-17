@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeartWise — Simulator Edukasi Risiko Penyakit Jantung</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>HeartWise</h1>
+      <p>Simulator edukasi: lihat bagaimana beberapa ukuran kesehatan berhubungan dengan estimasi model machine learning.</p>
+      <p class="notice"><strong>Bukan alat diagnosis.</strong> Hasil di halaman ini tidak boleh dipakai untuk keputusan medis. Nilai yang Anda isi tidak disimpan.</p>
+    </header>
+
+    <form id="prediction-form" novalidate>
+      <div class="grid">
+        <label>Usia (tahun)
+          <input type="number" name="Age" min="1" max="120" step="1" required>
+        </label>
+        <label>Jenis kelamin
+          <select name="Sex" required>
+            <option value="">Pilih…</option>
+            <option value="M">Laki-laki</option>
+            <option value="F">Perempuan</option>
+          </select>
+        </label>
+        <label>Jenis nyeri dada
+          <select name="ChestPainType" required>
+            <option value="">Pilih…</option>
+            <option value="ASY">Tanpa gejala (ASY)</option>
+            <option value="ATA">Angina atipikal (ATA)</option>
+            <option value="NAP">Nyeri non-angina (NAP)</option>
+            <option value="TA">Angina tipikal (TA)</option>
+          </select>
+        </label>
+        <label>Tekanan darah istirahat (mm Hg)
+          <input type="number" name="RestingBP" min="1" max="300" step="1" required>
+        </label>
+        <label>Kolesterol (mg/dL)
+          <input type="number" name="Cholesterol" min="0" max="1000" step="1" placeholder="Kosongkan jika tidak tahu">
+        </label>
+        <label>Gula darah puasa &gt; 120 mg/dL
+          <select name="FastingBS" required>
+            <option value="">Pilih…</option>
+            <option value="0">Tidak</option>
+            <option value="1">Ya</option>
+          </select>
+        </label>
+        <label>EKG istirahat
+          <select name="RestingECG" required>
+            <option value="">Pilih…</option>
+            <option value="Normal">Normal</option>
+            <option value="ST">Kelainan gelombang ST-T (ST)</option>
+            <option value="LVH">Hipertrofi ventrikel kiri (LVH)</option>
+          </select>
+        </label>
+        <label>Detak jantung maksimum (bpm)
+          <input type="number" name="MaxHR" min="1" max="250" step="1" required>
+        </label>
+        <label>Angina saat berolahraga
+          <select name="ExerciseAngina" required>
+            <option value="">Pilih…</option>
+            <option value="N">Tidak</option>
+            <option value="Y">Ya</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">Hitung estimasi</button>
+    </form>
+
+    <section id="result" aria-live="polite" hidden>
+      <h2>Estimasi model</h2>
+      <p id="result-value"></p>
+      <div class="bar"><div id="result-bar"></div></div>
+      <p id="result-note"></p>
+    </section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
